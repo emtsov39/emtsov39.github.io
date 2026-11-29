@@ -11,9 +11,9 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101d2b">
   <meta name="description" content="Юрист в Калининграде. Анализ документов, оценка правовых рисков и судебных перспектив, подготовка документов и представительство в суде.">
-  <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#14263D">
-	  <title>Павел Викторович — юрист в Калининграде</title>
+ <link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#14263D"> 
+  <title>Павел Викторович — юрист в Калининграде</title>
   <style>
     :root {
       --ink: #172536;
@@ -502,6 +502,67 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     outline-offset: 4px;
 }
 
+/* Кнопка добавления сайта на экран телефона */
+
+.install-site-button {
+    position: fixed;
+    left: 18px;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    z-index: 999;
+    height: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--gold);
+    border-radius: 24px;
+    background: rgba(20, 38, 61, 0.88);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease,
+                transform 0.25s ease,
+                visibility 0.25s ease;
+}
+
+.install-site-button.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.install-site-button svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+}
+
+.install-site-button span {
+    font-size: 11px;
+    line-height: 1.15;
+    font-weight: 600;
+    text-align: left;
+}
+
+.install-site-button:hover {
+    background: rgba(185, 154, 97, 0.95);
+    color: #14263D;
+}
+
+.install-site-button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+
 /* Бегущая строка под закреплённой шапкой */
 
 .running-line {
@@ -646,8 +707,8 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <h1 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(24px, 3vw, 34px); line-height: 1.15; text-align: center; font-style: italic; font-weight: 600; letter-spacing: 0.3px;">
   <span style="display:block; color:#ffffff;">ЮРИСТ:</span>
-  <span style="display:block; color:#ffffff;">ГРАМОТНОЕ РЕШЕНИЕ ЮРИДИЧЕСКИХ ПРОБЛЕМ.</span>
-  <span style="display:block; color:#ffffff;">ВАШ ЗАКОННЫЙ ИНТЕРЕС — МОЙ ПРИОРИТЕТ!</span>
+  <span style="display:block; color:#ffffff;">ГРАМОТНОЕ РЕШЕНИЕ ЮРИДИЧЕСКИХ ПРОБЛЕМ</span>
+  <span style="display:block; color:#ffffff;">ВАШ ЗАКОННЫЙ ИНТЕРЕС — МОЙ ГЛАВНЫЙ ПРИОРИТЕТ</span>
 </h1>
 
 
@@ -981,22 +1042,49 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     </svg>
 </button>
 
+
 <script>
+let deferredInstallPrompt = null;
+
+// Получаем возможность установки, если браузер её предоставляет
+window.addEventListener("beforeinstallprompt", function (event) {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+});
+
 document.addEventListener("DOMContentLoaded", function () {
     const button = document.getElementById("backToTop");
+    const installButton = document.getElementById("installSite");
 
-    if (!button) return;
+    if (!button || !installButton) return;
 
-    function updateButton() {
+    // Проверяем, не установлен ли сайт уже как приложение
+    const isInstalled =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        navigator.standalone === true;
+
+    if (isInstalled) {
+        installButton.hidden = true;
+    }
+
+    // Одновременно показываем обе кнопки
+    function updateButtons() {
         const visible = window.scrollY > 250;
 
         button.classList.toggle("is-visible", visible);
         button.setAttribute("aria-hidden", String(!visible));
         button.tabIndex = visible ? 0 : -1;
+
+        if (!isInstalled) {
+            installButton.classList.toggle("is-visible", visible);
+            installButton.setAttribute("aria-hidden", String(!visible));
+            installButton.tabIndex = visible ? 0 : -1;
+        }
     }
 
-    window.addEventListener("scroll", updateButton, { passive: true });
+    window.addEventListener("scroll", updateButtons, { passive: true });
 
+    // Возврат наверх
     button.addEventListener("click", function () {
         window.scrollTo({
             top: 0,
@@ -1004,10 +1092,69 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    updateButton();
+    // Добавление сайта на экран
+    installButton.addEventListener("click", async function () {
+
+        if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+
+            const choice = await deferredInstallPrompt.userChoice;
+
+            if (choice.outcome === "accepted") {
+                installButton.hidden = true;
+            }
+
+            deferredInstallPrompt = null;
+            return;
+        }
+
+        // Инструкция для браузеров без системного окна
+        const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+        if (isIOS) {
+            alert(
+                "Чтобы добавить сайт на экран iPhone:\n\n" +
+                "1. Нажмите кнопку «Поделиться» в Safari.\n" +
+                "2. Выберите «На экран Домой».\n" +
+                "3. Нажмите «Добавить»."
+            );
+        } else {
+            alert(
+                "Чтобы добавить сайт на экран телефона:\n\n" +
+                "Откройте меню браузера (три точки) " +
+                "и выберите «Установить приложение» " +
+                "или «Добавить на главный экран»."
+            );
+        }
+    });
+
+    // Если приложение установлено
+    window.addEventListener("appinstalled", function () {
+        installButton.hidden = true;
+    });
+
+    updateButtons();
 });
 </script>
 
+</button>
+
+<!-- Здесь новая кнопка -->
+<button class="install-site-button" id="installSite"
+        type="button" aria-label="Добавить сайт на экран"
+        aria-hidden="true" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round"
+         aria-hidden="true">
+        <rect x="6" y="2" width="12" height="20" rx="2"/>
+        <path d="M12 8v6"/>
+        <path d="M9 11h6"/>
+    </svg>
+    <span>Добавить сайт<br>на экран</span>
+</button>
+
+<footer>
   <footer>
     <div class="wrap footer-inner">
       <span>© <span id="year">2026</span> Емцов Павел Викторович · Юридическая практика</span>
