@@ -71,7 +71,65 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     .nav-links a:hover { color: var(--gold-light); }
     .nav-phone { color: var(--gold-light); text-decoration: none; font-size: 13px; white-space: nowrap; }
     .menu-toggle { display: none; border: 1px solid rgba(216,196,155,.4); color: var(--gold-light); background: transparent; padding: 8px 12px; font-size: 20px; cursor: pointer; }
-    .hero {
+    /* Переключатель языка */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.language-switcher {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.language-current,
+.language-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 27px;
+    padding: 0;
+    border: 1px solid rgba(216,196,155,.65);
+    border-radius: 3px;
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.language-current svg,
+.language-option svg {
+    display: block;
+    width: 34px;
+    height: 23px;
+}
+
+.language-current:hover,
+.language-option:hover {
+    border-color: var(--gold-light);
+}
+
+.language-options {
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 0;
+    width: 36px;
+    box-sizing: border-box;
+    z-index: 1005;
+    padding: 0;
+    background: #101d2b;
+    border: none;
+    border-radius: 3px;
+    box-shadow: none;
+}
+
+.language-options[hidden] {
+    display: none;
+}
+	.hero {
       position: relative; overflow: hidden; color: var(--white);
       background:
         radial-gradient(ellipse at 78% 30%, rgba(185,154,97,.20), transparent 34%),
@@ -135,7 +193,63 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     background: var(--paper);
     padding-top: 25px;
 }
-    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .services-carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.services-viewport {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.services-track {
+    display: flex;
+    gap: 18px;
+    transition: transform 0.22s ease-out;
+    will-change: transform;
+}
+
+.services-track .service {
+    flex: 0 0 calc((100% - 36px) / 3);
+    box-sizing: border-box;
+}
+
+.services-arrow {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--gold);
+    font-size: 17px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .2s, color .2s;
+}
+
+.services-arrow:hover {
+    background: var(--gold);
+    color: var(--ink);
+}
+
+.services-arrow:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+.services-navigation {
+    text-align: center;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 13px;
+}
     .service {
       position: relative; min-height: 225px; padding: 24px 24px 21px;
       background: var(--white); border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(19,34,49,.035);
@@ -382,7 +496,9 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
       .nav-links { gap: 15px; }
       .nav-phone { display: none; }
       .hero-grid { gap: 35px; }
-      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .services-track .service {
+    flex-basis: calc((100% - 18px) / 2);
+}
       .about-grid { gap: 35px; }
     }
     @media (max-width: 700px) {
@@ -391,7 +507,7 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
       .nav { min-height: 66px; }
       .menu-toggle { display: block; }
       .nav-links {
-        display: none; position: absolute; top: 66px; left: 0; right: 0;
+        display: none; position: absolute; top: 74px; left: 0; right: 0;
         padding: 18px 25px 23px; background: #101d2b; flex-direction: column; align-items: flex-start;
         border-bottom: 1px solid rgba(216,196,155,.25);
       }
@@ -405,7 +521,24 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
       .fact, .fact:first-child { padding: 17px 0; border-right: 0; border-bottom: 1px solid var(--line); }
       .fact:last-child { border-bottom: 0; }
       section { padding: 58px 0; }
-      .services-grid { grid-template-columns: 1fr; }
+      .services-track .service {
+    flex-basis: 100%;
+}
+
+.services-carousel {
+    gap: 6px;
+}
+
+.services-arrow {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+}
+
+.services-track {
+    gap: 12px;
+}
       .service { min-height: auto; }
       .steps { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
       .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 35px; }
@@ -513,10 +646,10 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     padding: 0 12px;
     border: 1px solid var(--gold);
     border-radius: 24px;
-    background: rgba(20, 38, 61, 0.88);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    color: var(--gold);
+   background: transparent;
+backdrop-filter: none;
+-webkit-backdrop-filter: none;
+       color: var(--gold);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -553,8 +686,8 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 }
 
 .install-site-button:hover {
-    background: rgba(185, 154, 97, 0.95);
-    color: #14263D;
+    background: transparent;
+    color: var(--gold);
 }
 
 .install-site-button:focus-visible {
@@ -582,15 +715,26 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     display: flex;
     align-items: center;
     flex-shrink: 0;
-    gap: 65px;
+    gap: 0;
     padding-right: 65px;
     white-space: nowrap;
 }
 
 .running-line-content span {
+    display: inline-flex;
+    align-items: center;
     color: #ffffff;
     font-size: 13px;
     font-weight: 400;
+}
+
+.running-line-content span:not(:last-child)::after {
+    content: "§";
+    color: var(--gold);
+    font-size: 17px;
+    font-weight: 600;
+    margin-left: 30px;
+    margin-right: 30px;
 }
 
 @keyframes runningLineMove {
@@ -630,7 +774,49 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
       <span class="brand-mark">§</span>
       <span class="brand-text"><strong>Емцов Павел Викторович</strong><small>Юридическая практика</small></span>
     </a>
-    <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    <div class="nav-actions">
+
+  <div class="language-switcher" id="languageSwitcher" data-language="ru">
+
+    <button class="language-current" id="languageCurrent"
+            type="button" aria-label="Текущий язык: русский"
+            aria-expanded="false" aria-controls="languageOptions">
+
+      <svg viewBox="0 0 60 40" aria-hidden="true">
+        <rect width="60" height="40" fill="#fff"/>
+        <rect y="13.33" width="60" height="13.34" fill="#0039A6"/>
+        <rect y="26.67" width="60" height="13.33" fill="#D52B1E"/>
+      </svg>
+
+    </button>
+
+    <div class="language-options" id="languageOptions" hidden>
+
+      <button class="language-option" type="button"
+              data-language="en" aria-label="Выбрать английский язык">
+
+        <svg viewBox="0 0 60 40" aria-hidden="true">
+          <rect width="60" height="40" fill="#012169"/>
+          <path d="M0 0 L60 40 M60 0 L0 40"
+                stroke="#fff" stroke-width="9"/>
+          <path d="M0 0 L60 40 M60 0 L0 40"
+                stroke="#C8102E" stroke-width="4"/>
+          <path d="M30 0 V40 M0 20 H60"
+                stroke="#fff" stroke-width="14"/>
+          <path d="M30 0 V40 M0 20 H60"
+                stroke="#C8102E" stroke-width="8"/>
+        </svg>
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <button class="menu-toggle" type="button"
+          aria-label="Открыть меню" aria-expanded="false">☰</button>
+
+</div>
     <ul class="nav-links">
       <li><a href="#services">Услуги</a></li>
       <li><a href="#approach">Как работаю</a></li>
@@ -643,7 +829,11 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <a class="nav-phone" href="tel:+79218510325">+7 (921) 851-03-25</a>
   </nav>
 
-  <div class="running-line" aria-label="Информация о юридической практике">
+  <div class="running-line" id="runningLine"
+     aria-label="Информация о юридической практике"
+     role="button" tabindex="0"
+     aria-pressed="false"
+     title="Нажмите, чтобы остановить или продолжить движение">
     <div class="running-line-track">
       <div class="running-line-content">
         <span>Более 15 лет юридической практики</span>
@@ -708,7 +898,7 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <h1 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(24px, 3vw, 34px); line-height: 1.15; text-align: center; font-style: italic; font-weight: 600; letter-spacing: 0.3px;">
   <span style="display:block; color:#ffffff;">ЮРИСТ:</span>
   <span style="display:block; color:#ffffff;">ГРАМОТНОЕ РЕШЕНИЕ ЮРИДИЧЕСКИХ ПРОБЛЕМ.</span>
-  <span style="display:block; color:#ffffff;">ВАШ ЗАКОННЫЙ ИНТЕРЕС — МОЙ ПРИОРИТЕТ!</span>
+  <span style="display:block; color:#ffffff; margin-top:12px;">ВАШ ЗАКОННЫЙ ИНТЕРЕС — МОЙ ПРИОРИТЕТ!</span>
 </h1>
 
 
@@ -743,62 +933,74 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
           <h2>Юридическая помощь<br>по конкретным задачам</h2>
           <p>Можно обратиться как за отдельным документом или правовым заключением, так и за сопровождением вопроса на нескольких этапах.</p>
         </div>
-        <div class="services-grid">
+        <div class="services-carousel">
+
+  <button class="services-arrow services-prev"
+          type="button" aria-label="Предыдущие услуги">
+    &#10094;
+  </button>
+
+  <div class="services-viewport" id="servicesViewport">
+    <div class="services-track">
           <article class="service">
-            <span class="service-number">01 / СЕМЬЯ</span>
+            
             <h3>Семейные споры</h3>
             <p>Расторжение брака, раздел имущества и долгов, алименты, определение места жительства ребёнка, порядок общения, установление и оспаривание отцовства, лишение и ограничение родительских прав.</p>
             <a class="service-link" href="#contacts">Обсудить задачу ↗</a>
           </article>
           <article class="service">
-            <span class="service-number">02 / НАСЛЕДСТВО</span>
             <h3>Наследственные дела</h3>
             <p>Восстановление срока принятия наследства, установление факта принятия, признание права собственности, споры между наследниками, обязательная доля, оспаривание завещаний.</p>
             <a class="service-link" href="#contacts">Обсудить задачу ↗</a>
           </article>
           <article class="service">
-            <span class="service-number">03 / НЕДВИЖИМОСТЬ</span>
             <h3>Недвижимость и земельные вопросы</h3>
             <p>Споры о праве собственности и пользовании жильём, долевая собственность, границы участков, аренда и выкуп земли, сделки с недвижимостью, защита интересов собственников.</p>
             <a class="service-link" href="#contacts">Обсудить задачу ↗</a>
           </article>
           <article class="service">
-            <span class="service-number">04 / СНТ И ЖКХ</span>
             <h3>СНТ, коммунальные и жилищные споры</h3>
             <p>Взносы и задолженность, решения общих собраний, электроснабжение и инфраструктура, отношения с управляющими организациями, начисления ЖКХ и споры о коммунальных услугах.</p>
             <a class="service-link" href="#contacts">Обсудить задачу ↗</a>
           </article>
           <article class="service">
-            <span class="service-number">05 / ПОТРЕБИТЕЛИ</span>
             <h3>Защита прав потребителей</h3>
             <p>Возврат денег за некачественные товары и услуги, нарушение сроков выполнения работ, недостатки строительства и ремонта, неустойка, убытки, компенсация морального вреда.</p>
             <a class="service-link" href="#contacts">Обсудить задачу ↗</a>
           </article>
           <article class="service">
-            <span class="service-number">06 / ДОГОВОРЫ</span>
             <h3>Договоры и обязательства</h3>
             <p>Подготовка и проверка договоров, анализ условий и правовых рисков, взыскание задолженности, расторжение и изменение договоров, претензионная работа.</p>
             <a class="service-link" href="#contacts">Обсудить задачу ↗</a>
           </article>
           <article class="service">
-            <span class="service-number">07 / СУД</span>
             <h3>Судебное представительство</h3>
             <p>Подготовка исков, отзывов, возражений и ходатайств; формирование правовой позиции; участие в судах общей юрисдикции и арбитражных судах в пределах компетенции и договорённостей.</p>
             <a class="service-link" href="#contacts">Обсудить задачу ↗</a>
           </article>
           <article class="service">
-            <span class="service-number">08 / ДОЛГИ</span>
             <h3>Долги и исполнительное производство</h3>
             <p>Отмена судебных приказов, возражения и обжалование судебных актов, вопросы взыскания и исполнения, взаимодействие с ФССП, анализ действий судебного пристава.</p>
             <a class="service-link" href="#contacts">Обсудить задачу ↗</a>
           </article>
           <article class="service">
-            <span class="service-number">09 / ТРУД</span>
             <h3>Трудовые споры</h3>
             <p>Незаконное увольнение, невыплата заработной платы и компенсаций, изменение условий труда, дисциплинарные взыскания, подготовка обращений и документов.</p>
             <a class="service-link" href="#contacts">Обсудить задачу ↗</a>
           </article>
-        </div>
+            </div>
+  </div>
+
+  <button class="services-arrow services-next"
+          type="button" aria-label="Следующие услуги">
+    &#10095;
+  </button>
+
+</div>
+
+<div class="services-navigation">
+  <span id="servicesCounter">1 / 9</span>
+</div>
       </div>
     </section>
 
@@ -924,9 +1126,9 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
             <p>Да, часть юридических задач можно решать дистанционно: анализ документов, подготовка процессуальных и иных документов, консультации. Возможность личного участия в конкретном деле обсуждается отдельно.</p>
           </details>
           <details>
-            <summary>Сколько стоят юридические услуги?</summary>
-            <p>Стоимость зависит от сложности вопроса, объёма документов, срочности и необходимого объёма работы. После предварительного обсуждения можно определить состав поручения и согласовать цену до его начала.</p>
-          </details>
+         <summary>Сколько стоят юридические услуги?</summary>
+<p>Стоимость зависит от сложности вопроса, объёма документов, срочности и необходимого объёма работы. После предварительного обсуждения можно определить состав поручения и согласовать цену до его начала. <a href="prices.html">Ознакомиться с прейскурантом</a>.</p>
+</details>
         </div>
       </div>
     </section>
@@ -1308,6 +1510,209 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
+    const viewport = document.getElementById("servicesViewport");
+    const track = document.querySelector(".services-track");
+    const prev = document.querySelector(".services-prev");
+    const next = document.querySelector(".services-next");
+    const counter = document.getElementById("servicesCounter");
+
+    if (!viewport || !track || !prev || !next || !counter) return;
+
+    const cards = Array.from(track.querySelectorAll(".service"));
+    const total = cards.length;
+
+    if (!total) return;
+
+    let currentIndex = 0;
+    let visibleCount = 1;
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let startOffset = 0;
+    let isDragging = false;
+    let isHorizontal = false;
+
+    function getCardStep() {
+        const cardWidth = cards[0].getBoundingClientRect().width;
+        const gap = parseFloat(
+            window.getComputedStyle(track).columnGap
+        ) || 0;
+
+        return cardWidth + gap;
+    }
+
+    function updateCarousel() {
+        const step = getCardStep();
+
+        visibleCount = Math.max(
+            1,
+            Math.round((viewport.clientWidth + (step - cards[0].getBoundingClientRect().width)) / step)
+        );
+
+        const maxIndex = Math.max(0, total - visibleCount);
+
+        currentIndex = Math.min(currentIndex, maxIndex);
+
+        track.style.transform =
+            "translateX(-" + currentIndex * step + "px)";
+
+        prev.disabled = currentIndex === 0;
+        next.disabled = currentIndex === maxIndex;
+
+        counter.textContent =
+            (currentIndex + 1) + "–" +
+            Math.min(currentIndex + visibleCount, total) +
+            " / " + total;
+    }
+
+    prev.addEventListener("click", function () {
+        currentIndex = Math.max(0, currentIndex - 1);
+        updateCarousel();
+    });
+
+    next.addEventListener("click", function () {
+        const maxIndex = Math.max(0, total - visibleCount);
+        currentIndex = Math.min(maxIndex, currentIndex + 1);
+        updateCarousel();
+    });
+
+    viewport.style.touchAction = "pan-y";
+
+    viewport.addEventListener("touchstart", function (event) {
+        touchStartX = event.touches[0].clientX;
+        touchStartY = event.touches[0].clientY;
+
+        startOffset = currentIndex * getCardStep();
+
+        isDragging = false;
+        isHorizontal = false;
+    }, { passive: true });
+
+    viewport.addEventListener("touchmove", function (event) {
+        const deltaX = event.touches[0].clientX - touchStartX;
+        const deltaY = event.touches[0].clientY - touchStartY;
+
+        if (!isHorizontal) {
+            if (Math.abs(deltaX) < 8 && Math.abs(deltaY) < 8) return;
+
+            if (Math.abs(deltaX) <= Math.abs(deltaY)) return;
+
+            isHorizontal = true;
+            isDragging = true;
+            track.style.transition = "none";
+        }
+
+        if (!isDragging) return;
+
+        event.preventDefault();
+
+        const step = getCardStep();
+        const maxOffset = Math.max(0, (total - visibleCount) * step);
+
+        const offset = Math.max(
+            0,
+            Math.min(maxOffset, startOffset - deltaX)
+        );
+
+        track.style.transform = "translateX(-" + offset + "px)";
+    }, { passive: false });
+
+    function finishDragging(event, cancelled) {
+        if (!isDragging) return;
+
+        if (!cancelled) {
+            const endX = event.changedTouches[0].clientX;
+            const deltaX = endX - touchStartX;
+            const maxIndex = Math.max(0, total - visibleCount);
+
+            if (Math.abs(deltaX) > 35) {
+                if (deltaX < 0) {
+                    currentIndex = Math.min(maxIndex, currentIndex + 1);
+                } else {
+                    currentIndex = Math.max(0, currentIndex - 1);
+                }
+            }
+        }
+
+        isDragging = false;
+        isHorizontal = false;
+
+        track.style.transition = "";
+
+        updateCarousel();
+    }
+
+    viewport.addEventListener("touchend", function (event) {
+        finishDragging(event, false);
+    });
+
+    viewport.addEventListener("touchcancel", function (event) {
+        finishDragging(event, true);
+    });
+
+    window.addEventListener("resize", updateCarousel);
+
+    updateCarousel();
+
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const switcher = document.getElementById("languageSwitcher");
+    const current = document.getElementById("languageCurrent");
+    const options = document.getElementById("languageOptions");
+    const option = options.querySelector(".language-option");
+
+    if (!switcher || !current || !options || !option) return;
+
+    current.addEventListener("click", function () {
+        const isOpen = !options.hidden;
+        options.hidden = isOpen;
+        current.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    option.addEventListener("click", function () {
+        const oldFlag = current.innerHTML;
+
+        current.innerHTML = option.innerHTML;
+        option.innerHTML = oldFlag;
+
+        const oldLanguage = switcher.dataset.language;
+        const newLanguage = option.dataset.language;
+
+        switcher.dataset.language = newLanguage;
+        option.dataset.language = oldLanguage;
+
+        current.setAttribute(
+            "aria-label",
+            newLanguage === "en"
+                ? "Текущий язык: английский"
+                : "Текущий язык: русский"
+        );
+
+        options.hidden = true;
+        current.setAttribute("aria-expanded", "false");
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!switcher.contains(event.target)) {
+            options.hidden = true;
+            current.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            options.hidden = true;
+            current.setAttribute("aria-expanded", "false");
+        }
+    });
+
+});
+</script>
 </body>
 </html>
