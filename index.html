@@ -156,21 +156,84 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     .hero h1 span { color: var(--gold-light); }
     .hero-lead { max-width: 650px; color: #d2dbe2; font-size: 17px; line-height: 1.8; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
-    .btn {
-      display: inline-flex; justify-content: center; align-items: center; gap: 10px;
-      min-height: 52px; padding: 0 25px; text-decoration: none; border: 1px solid var(--gold);
-      background: var(--gold); color: #172536; font-size: 12px; font-weight: 800;
-      letter-spacing: .08em; text-transform: uppercase; transition: .22s;
-    }
-    .btn:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-2px); }
-    .btn-outline { background: transparent; color: var(--white); border-color: rgba(255,255,255,.35); }
-    .btn-outline:hover { color: var(--ink); }
-    .hero-note { margin-top: 24px; color: #aebbc5; font-size: 12px; }
-    .hero-card {
-      position: relative; justify-self: end; width: min(100%, 350px); min-height: 420px;
-      padding: 16px; border: 1px solid rgba(216,196,155,.45);
-      background: rgba(255,255,255,.045); box-shadow: 0 25px 70px rgba(0,0,0,.22);
-    }
+  
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 27px;
+    text-decoration: none;
+    border: 1px solid #d9bd83;
+    border-radius: 50px;
+    background: linear-gradient(
+        180deg,
+        #f2dfb6 0%,
+        #d8bd8b 48%,
+        #c5a46d 100%
+    );
+    color: #172536;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    box-shadow:
+        inset 0 2px 3px rgba(255,255,255,.7),
+        inset 0 -3px 5px rgba(91,65,28,.2),
+        0 4px 10px rgba(0,0,0,.25);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        inset 0 2px 3px rgba(255,255,255,.7),
+        0 7px 15px rgba(0,0,0,.3);
+}
+
+.btn-outline {
+    background: linear-gradient(
+        180deg,
+        #263c52 0%,
+        #172536 55%,
+        #101d2b 100%
+    );
+    color: var(--white);
+    border: 1px solid #c5a46d;
+    box-shadow:
+        inset 0 2px 3px rgba(255,255,255,.16),
+        inset 0 -3px 5px rgba(0,0,0,.35),
+        0 0 0 3px rgba(185,154,97,.18),
+        0 4px 10px rgba(0,0,0,.25);
+}
+
+.btn-outline:hover {
+    color: var(--white);
+    border-color: #e2c995;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.hero-note {
+    margin-top: 24px;
+    color: #aebbc5;
+    font-size: 12px;
+}
+
+.hero-card {
+    position: relative;
+    justify-self: end;
+    width: min(100%, 350px);
+    min-height: 420px;
+    padding: 16px;
+    border: 1px solid rgba(216,196,155,.45);
+    background: rgba(255,255,255,.045);
+    box-shadow: 0 25px 70px rgba(0,0,0,.22);
+}
+
     .portrait {
       width: 100%; height: 385px; display: block; object-fit: cover;
       background: linear-gradient(145deg, #33495a, #172536);
