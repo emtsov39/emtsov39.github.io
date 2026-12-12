@@ -108,7 +108,7 @@
       gap: 12px;
     }
 
-     .brand-mark {
+       .brand-mark {
       width: 38px; height: 38px; display: grid; place-items: center;
       border: 1px solid var(--gold); color: var(--gold-light);
       font-family: Georgia, serif; font-size: 21px;
@@ -1891,7 +1891,7 @@ backdrop-filter: none;
             <div class="contact-row contact-addresses">
               <small>Адреса для личного приёма</small>
               <span>Калининград, ул. Рихарда Зорге, д. 1</span>
-              <span>Калининград, Московский пр., д. 12</span>
+              <span>Калининград, Московский пр-кт, д. 12</span>
               <span>Калининград, бул. Л. Шевцовой, д. 58</span>
               <small style="margin-top: 10px;">Приём по предварительной записи</small>
             </div>
@@ -2195,39 +2195,44 @@ backdrop-filter: none;
         updateCarousel();
       }
 
-      // Переключатель языка
-      const switcher = document.getElementById("languageSwitcher");
-      const current = document.getElementById("languageCurrent");
-      const options = document.getElementById("languageOptions");
-      const option = options ? options.querySelector(".language-option") : null;
+     
+// Переключатель языка
+const switcher = document.getElementById("languageSwitcher");
+const current = document.getElementById("languageCurrent");
+const options = document.getElementById("languageOptions");
+const option = options ? options.querySelector(".language-option") : null;
 
-      if (switcher && current && options && option) {
-        current.addEventListener("click", () => {
-          const isOpen = !options.hidden;
-          options.hidden = isOpen;
-          current.setAttribute("aria-expanded", String(!isOpen));
-        });
+if (switcher && current && options && option) {
 
-        option.addEventListener("click", () => {
-          const oldFlag = current.innerHTML;
-          current.innerHTML = option.innerHTML;
-          option.innerHTML = oldFlag;
-          const oldLang = switcher.dataset.language;
-          const newLang = option.dataset.language;
-          switcher.dataset.language = newLang;
-          option.dataset.language = oldLang;
-          current.setAttribute("aria-label", newLang === "en" ? "Текущий язык: английский" : "Текущий язык: русский");
-          options.hidden = true;
-          current.setAttribute("aria-expanded", "false");
-        });
+    // Открытие и закрытие списка языков
+    current.addEventListener("click", () => {
+        const isOpen = !options.hidden;
+        options.hidden = isOpen;
+        current.setAttribute("aria-expanded", String(!isOpen));
+    });
 
-        document.addEventListener("click", e => {
-          if (!switcher.contains(e.target)) {
+    // Переход на английскую версию
+    option.addEventListener("click", () => {
+        window.location.href = "en.html";
+    });
+
+    // Закрытие списка при нажатии за его пределами
+    document.addEventListener("click", event => {
+        if (!switcher.contains(event.target)) {
             options.hidden = true;
             current.setAttribute("aria-expanded", "false");
-          }
-        });
-      }
+        }
+    });
+
+    // Закрытие списка клавишей Escape
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            options.hidden = true;
+            current.setAttribute("aria-expanded", "false");
+        }
+    });
+}
+
     });
   </script>
 </body>
