@@ -546,8 +546,13 @@
     }
 
     .services-track .service {
-      flex: 0 0 calc((100% - 36px) / 3);
-    }
+  flex: 0 0 150px;
+  width: 150px;
+  height: 220px;
+  min-height: 220px;
+  padding: 0;
+  overflow: hidden;
+}
 
     .services-arrow {
       flex: 0 0 40px;
@@ -597,6 +602,28 @@
       justify-content: space-between;
       transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
     }
+	
+	
+
+
+.service-image {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+
+
 
     .service:hover {
       transform: translateY(-4px);
@@ -634,6 +661,19 @@
       text-decoration: underline;
     }
 
+.services-hint {
+  margin: 0 0 16px;
+  text-align: center;
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+.services-hint span {
+  display: inline-block;
+  margin-right: 5px;
+  font-size: 17px;
+}
     /* Блок «Когда время имеет значение» — СВЕТЛЫЙ АКЦЕНТНЫЙ БЛОК */
     .urgency-section {
       padding: 38px 0;
@@ -1480,6 +1520,473 @@ backdrop-filter: none;
       .running-line-track { animation: none; }
       *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
+	@media (max-width: 600px) {
+  .services-track .service.service-image {
+  flex: 0 0 210px;
+  width: 210px;
+  height: 373px;
+  min-height: 373px;
+}
+
+  .services-track .service.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+	
+	
+/* На телефоне показываем одну миниатюру */
+@media (max-width: 600px) {
+  .services-carousel {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .services-viewport {
+    flex: 0 0 212px;
+    width: 212px;
+    min-width: 0;
+    padding: 6px 0;
+    overflow: hidden;
+  }
+}
+
+
+/* Полноэкранный просмотр услуг */
+.service-viewer[hidden] {
+  display: none;
+}
+
+.service-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #071426;
+  padding: 0;
+}
+
+.service-viewer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+
+/* Область изображения и активных кнопок */
+.service-viewer-stage {
+  position: relative;
+  width: min(100vw, 56.35vh);
+  height: min(100vh, 177.47vw);
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.service-viewer-stage img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* Прозрачные активные зоны */
+.service-hotspot {
+  position: absolute;
+  display: block;
+  z-index: 3;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Телефон */
+.hotspot-phone {
+  left: 82%;
+  top: 55.5%;
+  width: 17%;
+  height: 11.5%;
+}
+
+/* Электронная почта */
+.hotspot-email {
+  left: 82%;
+  top: 67.5%;
+  width: 17%;
+  height: 11.5%;
+}
+
+/* СМС */
+.hotspot-sms {
+  left: 82%;
+  top: 79.5%;
+  width: 17%;
+  height: 11.5%;
+}
+
+/* Обсудить задачу */
+.hotspot-discuss {
+  left: 5%;
+  top: 84.5%;
+  width: 72%;
+  height: 7.5%;
+}
+
+/* Карточка №2 — Споры с застройщиком */
+
+.service-viewer-stage[data-card="2"] .hotspot-phone {
+  left: 81%;
+  top: 56.8%;
+  width: 16%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="2"] .hotspot-email {
+  left: 81%;
+  top: 68%;
+  width: 16%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="2"] .hotspot-sms {
+  left: 81%;
+  top: 78.7%;
+  width: 16%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="2"] .hotspot-discuss {
+  left: 9.5%;
+  top: 84%;
+  width: 46%;
+  height: 5.3%;
+}
+
+
+/* Карточка №3 — Долги и исполнительное производство */
+
+.service-viewer-stage[data-card="3"] .hotspot-phone {
+  left: 81%;
+  top: 54.8%;
+  width: 17%;
+  height: 11%;
+}
+
+.service-viewer-stage[data-card="3"] .hotspot-email {
+  left: 81%;
+  top: 66.8%;
+  width: 17%;
+  height: 11%;
+}
+
+.service-viewer-stage[data-card="3"] .hotspot-sms {
+  left: 81%;
+  top: 78.2%;
+  width: 17%;
+  height: 11%;
+}
+
+.service-viewer-stage[data-card="3"] .hotspot-discuss {
+  left: 9.5%;
+  top: 84.3%;
+  width: 49%;
+  height: 5.2%;
+}
+
+
+/* Карточка №4 — Жилищные споры */
+
+.service-viewer-stage[data-card="4"] .hotspot-phone {
+  left: 81%;
+  top: 56.5%;
+  width: 16%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="4"] .hotspot-email {
+  left: 81%;
+  top: 67.8%;
+  width: 16%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="4"] .hotspot-sms {
+  left: 81%;
+  top: 78.3%;
+  width: 16%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="4"] .hotspot-discuss {
+  left: 9.5%;
+  top: 84.8%;
+  width: 46%;
+  height: 5.2%;
+}
+
+
+/* Карточка №5 — Права потребителей */
+
+.service-viewer-stage[data-card="5"] .hotspot-phone {
+  left: 81%;
+  top: 56.8%;
+  width: 16%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="5"] .hotspot-email {
+  left: 81%;
+  top: 67.5%;
+  width: 16%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="5"] .hotspot-sms {
+  left: 81%;
+  top: 78.1%;
+  width: 16%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="5"] .hotspot-discuss {
+  left: 9.5%;
+  top: 84.2%;
+  width: 49%;
+  height: 5.2%;
+}
+
+
+/* Карточка №6 — Договоры и обязательства */
+
+.service-viewer-stage[data-card="6"] .hotspot-phone {
+  left: 81%;
+  top: 56.5%;
+  width: 16%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="6"] .hotspot-email {
+  left: 81%;
+  top: 67.5%;
+  width: 16%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="6"] .hotspot-sms {
+  left: 81%;
+  top: 78.1%;
+  width: 16%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="6"] .hotspot-discuss {
+  left: 9.5%;
+  top: 84.2%;
+  width: 47%;
+  height: 5.2%;
+}
+
+
+/* Карточка №7 — Судебное представительство */
+
+.service-viewer-stage[data-card="7"] .hotspot-phone {
+  left: 81%;
+  top: 57.5%;
+  width: 16%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="7"] .hotspot-email {
+  left: 81%;
+  top: 68.7%;
+  width: 16%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="7"] .hotspot-sms {
+  left: 81%;
+  top: 79.2%;
+  width: 16%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="7"] .hotspot-discuss {
+  left: 9.3%;
+  top: 84.5%;
+  width: 48.5%;
+  height: 5.2%;
+}
+
+
+/* Карточка №8 — Наследственные споры */
+
+.service-viewer-stage[data-card="8"] .hotspot-phone {
+  left: 81%;
+  top: 58.5%;
+  width: 16%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="8"] .hotspot-email {
+  left: 81%;
+  top: 70%;
+  width: 16%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="8"] .hotspot-sms {
+  left: 81%;
+  top: 80.8%;
+  width: 16%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="8"] .hotspot-discuss {
+  left: 9.5%;
+  top: 84.2%;
+  width: 49%;
+  height: 5.2%;
+}
+
+
+/* Карточка №9 — Медицинские споры */
+
+.service-viewer-stage[data-card="9"] .hotspot-phone {
+  left: 80.5%;
+  top: 56.8%;
+  width: 17%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="9"] .hotspot-email {
+  left: 80.5%;
+  top: 68.8%;
+  width: 17%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="9"] .hotspot-sms {
+  left: 80.5%;
+  top: 80.5%;
+  width: 17%;
+  height: 10.5%;
+}
+
+.service-viewer-stage[data-card="9"] .hotspot-discuss {
+  left: 9%;
+  top: 85.5%;
+  width: 50%;
+  height: 5.5%;
+}
+
+/* Подсказка на первой карточке */
+
+.service-viewer-stage[data-card="1"]::after {
+  content: "↑  Листайте вверх";
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #e4c477;
+  font-size: 13px;
+  white-space: nowrap;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  z-index: 5;
+}
+/* Анимация вертикального перелистывания услуг */
+@keyframes serviceSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes serviceSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.service-viewer img.slide-up {
+  animation: serviceSlideUp 0.25s ease-out;
+}
+
+.service-viewer img.slide-down {
+  animation: serviceSlideDown 0.25s ease-out;
+}
+
+.service-viewer-close {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 85px);
+  left: 20px;
+  z-index: 100000;
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+
+  color: #f2d18a;
+cursor: pointer;
+opacity: 1;
+filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.9));
+
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.service-viewer-close svg {
+  display: block;
+  width: 38px;
+  height: 38px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.service-viewer-close:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.service-viewer-close:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.service-image {
+  cursor: pointer;
+}
+
+	
   </style>
 </head>
 <body>
@@ -1603,83 +2110,55 @@ backdrop-filter: none;
           <p>Можно обратиться как за отдельным документом или правовым заключением, так и за сопровождением вопроса на нескольких этапах.</p>
         </div>
 
+<p class="services-hint">
+  <span aria-hidden="true">↗</span>
+  Нажмите на карточку, чтобы увеличить и открыть подробности
+</p>
         <div class="services-carousel">
           <button class="services-arrow services-prev" type="button" aria-label="Предыдущие услуги">&#10094;</button>
 
           <div class="services-viewport" id="servicesViewport">
-            <div class="services-track">
-              <article class="service">
-                <div>
-                  <h3>Семейные споры</h3>
-                  <p>Расторжение брака, раздел имущества и долгов, алименты, определение места жительства ребёнка, порядок общения, установление и оспаривание отцовства, лишение и ограничение родительских прав.</p>
-                </div>
-                <a class="service-link" href="#contacts">Обсудить задачу ↗</a>
-              </article>
+            
+<div class="services-track">
 
-              <article class="service">
-                <div>
-                  <h3>Наследственные дела</h3>
-                  <p>Восстановление срока принятия наследства, установление факта принятия, признание права собственности, споры между наследниками, обязательная доля, оспаривание завещаний.</p>
-                </div>
-                <a class="service-link" href="#contacts">Обсудить задачу ↗</a>
-              </article>
+  <article class="service service-image">
+    <img src="images/services/family.png" alt="Семейные споры">
+  </article>
 
-              <article class="service">
-                <div>
-                  <h3>Недвижимость и земельные вопросы</h3>
-                  <p>Споры о праве собственности и пользовании жильём, долевая собственность, границы участков, аренда и выкуп земли, сделки с недвижимостью, защита интересов собственников.</p>
-                </div>
-                <a class="service-link" href="#contacts">Обсудить задачу ↗</a>
-              </article>
+  <article class="service service-image">
+    <img src="images/services/developer.png" alt="Споры с застройщиком">
+  </article>
 
-              <article class="service">
-                <div>
-                  <h3>СНТ, коммунальные и жилищные споры</h3>
-                  <p>Взносы и задолженность, решения общих собраний, электроснабжение и инфраструктура, отношения с управляющими организациями, начисления ЖКХ и споры о коммунальных услугах.</p>
-                </div>
-                <a class="service-link" href="#contacts">Обсудить задачу ↗</a>
-              </article>
+  <article class="service service-image">
+    <img src="images/services/debts.png" alt="Долги и исполнительное производство">
+  </article>
 
-              <article class="service">
-                <div>
-                  <h3>Защита прав потребителей</h3>
-                  <p>Возврат денег за некачественные товары и услуги, нарушение сроков выполнения работ, недостатки строительства и ремонта, неустойка, убытки, компенсация морального вреда.</p>
-                </div>
-                <a class="service-link" href="#contacts">Обсудить задачу ↗</a>
-              </article>
+  <article class="service service-image">
+    <img src="images/services/housing.png" alt="Жилищные споры">
+  </article>
 
-              <article class="service">
-                <div>
-                  <h3>Договоры и обязательства</h3>
-                  <p>Подготовка и проверка договоров, анализ условий и правовых рисков, взыскание задолженности, расторжение и изменение договоров, претензионная работа.</p>
-                </div>
-                <a class="service-link" href="#contacts">Обсудить задачу ↗</a>
-              </article>
+  <article class="service service-image">
+    <img src="images/services/consumer.png" alt="Права потребителей">
+  </article>
 
-              <article class="service">
-                <div>
-                  <h3>Судебное представительство</h3>
-                  <p>Подготовка исков, отзывов, возражений и ходатайств; формирование правовой позиции; участие в судах общей юрисдикции и арбитражных судах в пределах компетенции и договорённостей.</p>
-                </div>
-                <a class="service-link" href="#contacts">Обсудить задачу ↗</a>
-              </article>
+  <article class="service service-image">
+    <img src="images/services/contracts.png" alt="Договоры и обязательства">
+  </article>
 
-              <article class="service">
-                <div>
-                  <h3>Долги и исполнительное производство</h3>
-                  <p>Отмена судебных приказов, возражения и обжалование судебных актов, вопросы взыскания и исполнения, взаимодействие с ФССП, анализ действий судебного пристава.</p>
-                </div>
-                <a class="service-link" href="#contacts">Обсудить задачу ↗</a>
-              </article>
+  <article class="service service-image">
+    <img src="images/services/court.png" alt="Судебное представительство">
+  </article>
 
-              <article class="service">
-                <div>
-                  <h3>Трудовые споры</h3>
-                  <p>Незаконное увольнение, невыплата заработной платы и компенсаций, изменение условий труда, дисциплинарные взыскания, подготовка обращений и документов.</p>
-                </div>
-                <a class="service-link" href="#contacts">Обсудить задачу ↗</a>
-              </article>
-            </div>
+  <article class="service service-image">
+    <img src="images/services/inheritance.png" alt="Наследственные споры">
+  </article>
+
+  <article class="service service-image">
+    <img src="images/services/medical.png" alt="Медицинские споры">
+  </article>
+
+</div>
+
           </div>
 
           <button class="services-arrow services-next" type="button" aria-label="Следующие услуги">&#10095;</button>
@@ -1690,6 +2169,48 @@ backdrop-filter: none;
         </div>
       </div>
     </section>
+
+
+<!-- Полноэкранный просмотр карточек услуг -->
+<div class="service-viewer" id="serviceViewer" hidden aria-hidden="true">
+
+  <button class="service-viewer-close" id="serviceViewerClose"
+          type="button" aria-label="Закрыть просмотр">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M18 6L6 18M6 6l12 12"/>
+    </svg>
+  </button>
+
+  <div class="service-viewer-stage">
+
+    <img id="serviceViewerImage" src="" alt="">
+
+    <!-- Позвонить -->
+    <a class="service-hotspot hotspot-phone"
+       href="tel:+79218510325"
+       aria-label="Позвонить"></a>
+
+    <!-- Электронная почта -->
+    <a class="service-hotspot hotspot-email"
+       href="mailto:Pavel_Emtsov@mail.ru"
+       aria-label="Написать на электронную почту"></a>
+
+    <!-- СМС -->
+    <a class="service-hotspot hotspot-sms"
+       href="sms:+79218510325?body=Здравствуйте!%20Прошу%20связаться%20со%20мной%20по%20юридическому%20вопросу."
+       aria-label="Отправить СМС"></a>
+
+    <!-- Обсудить задачу -->
+    <a class="service-hotspot hotspot-discuss"
+       href="#contacts"
+       aria-label="Обсудить задачу"></a>
+
+  </div>
+</div>
+
+
+
+
 
     <section class="urgency-section" id="urgency">
       <div class="wrap">
@@ -2206,6 +2727,148 @@ backdrop-filter: none;
         window.addEventListener("resize", updateCarousel);
         updateCarousel();
       }
+
+// Полноэкранный просмотр карточек услуг
+const serviceViewer = document.getElementById("serviceViewer");
+const serviceViewerImage = document.getElementById("serviceViewerImage");
+const serviceViewerStage = document.querySelector(".service-viewer-stage");
+const serviceViewerClose = document.getElementById("serviceViewerClose");
+const serviceTrack = document.querySelector(".services-track");
+
+let lastOpenedService = null;
+let currentViewerIndex = 0;
+let viewerTouchStartY = 0;
+
+if (serviceViewer && serviceViewerImage &&
+    serviceViewerClose && serviceTrack && serviceViewerStage) {
+
+  const serviceImages = Array.from(
+    serviceTrack.querySelectorAll(".service-image img")
+  );
+
+  // Показать выбранную карточку
+  const showServiceImage = (index, direction) => {
+  if (index < 0 || index >= serviceImages.length) return;
+
+  currentViewerIndex = index;
+  serviceViewerStage.dataset.card = String(index + 1);
+
+  const image = serviceImages[currentViewerIndex];
+
+  serviceViewerImage.classList.remove("slide-up", "slide-down");
+
+  serviceViewerImage.src = image.src;
+  serviceViewerImage.alt = image.alt;
+
+  if (direction) {
+    void serviceViewerImage.offsetWidth;
+    serviceViewerImage.classList.add(
+      direction === "up" ? "slide-up" : "slide-down"
+    );
+  }
+};
+
+  // Открытие карточки
+  serviceTrack.addEventListener("click", event => {
+    const card = event.target.closest(".service-image");
+    if (!card) return;
+
+    const image = card.querySelector("img");
+    const index = serviceImages.indexOf(image);
+
+    if (index === -1) return;
+
+    lastOpenedService = card;
+    showServiceImage(index);
+
+    serviceViewer.hidden = false;
+    serviceViewer.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    serviceViewerClose.focus();
+  });
+
+  // Закрытие просмотра
+  const closeServiceViewer = () => {
+    if (serviceViewer.hidden) return;
+
+    serviceViewer.hidden = true;
+    serviceViewer.setAttribute("aria-hidden", "true");
+    serviceViewerImage.src = "";
+    document.body.style.overflow = "";
+
+    if (lastOpenedService) {
+      lastOpenedService.focus?.();
+    }
+  };
+  
+  // Кнопка «Обсудить задачу»
+const discussButton = serviceViewer.querySelector(".hotspot-discuss");
+
+if (discussButton) {
+  discussButton.addEventListener("click", event => {
+    event.preventDefault();
+
+    closeServiceViewer();
+
+    const contactsSection = document.getElementById("contacts");
+
+    if (contactsSection) {
+      contactsSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+  });
+}
+
+  serviceViewerClose.addEventListener(
+    "click",
+    closeServiceViewer
+  );
+
+  // Вертикальное перелистывание пальцем
+  serviceViewer.addEventListener("touchstart", event => {
+    if (event.target.closest("button")) return;
+
+    viewerTouchStartY = event.touches[0].clientY;
+  }, { passive: true });
+
+  serviceViewer.addEventListener("touchend", event => {
+    if (event.target.closest("button")) return;
+
+    const endY = event.changedTouches[0].clientY;
+    const deltaY = endY - viewerTouchStartY;
+
+    if (Math.abs(deltaY) < 50) return;
+
+    if (deltaY < 0) {
+  showServiceImage(currentViewerIndex + 1, "up");
+} else {
+  showServiceImage(currentViewerIndex - 1, "down");
+}
+  }, { passive: true });
+
+  // Управление клавиатурой
+  document.addEventListener("keydown", event => {
+    if (serviceViewer.hidden) return;
+
+    if (event.key === "Escape") {
+      closeServiceViewer();
+    }
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      showServiceImage(currentViewerIndex + 1, "up");
+    }
+
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+      showServiceImage(currentViewerIndex - 1, "down");
+    }
+  });
+}
+
 
      
 // Переключатель языка
