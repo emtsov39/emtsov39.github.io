@@ -1986,6 +1986,61 @@ filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.9));
   cursor: pointer;
 }
 
+
+
+/* Стрелки полноэкранного просмотра */
+.service-viewer-prev,
+.service-viewer-next {
+  display: none;
+}
+
+@media (min-width: 601px) {
+  .service-viewer-prev,
+  .service-viewer-next {
+    display: flex;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid rgba(228, 196, 119, 0.65);
+    border-radius: 50%;
+    background: rgba(7, 20, 38, 0.65);
+    color: #e4c477;
+    cursor: pointer;
+    z-index: 10;
+    transition: background 0.2s ease, opacity 0.2s ease;
+  }
+
+  .service-viewer-prev {
+    left: 25px;
+  }
+
+  .service-viewer-next {
+    right: 25px;
+  }
+
+  .service-viewer-prev:hover,
+  .service-viewer-next:hover {
+    background: rgba(185, 154, 97, 0.3);
+  }
+
+  .service-viewer-prev svg,
+  .service-viewer-next svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+
 	
   </style>
 </head>
@@ -2181,32 +2236,45 @@ filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.9));
     </svg>
   </button>
 
+  <!-- Предыдущая карточка -->
+  <button class="service-viewer-prev" id="serviceViewerPrev"
+          type="button" aria-label="Предыдущая карточка">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M15 18l-6-6 6-6"/>
+    </svg>
+  </button>
+
+  <!-- Следующая карточка -->
+  <button class="service-viewer-next" id="serviceViewerNext"
+          type="button" aria-label="Следующая карточка">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 18l6-6-6-6"/>
+    </svg>
+  </button>
+
   <div class="service-viewer-stage">
 
     <img id="serviceViewerImage" src="" alt="">
 
-    <!-- Позвонить -->
     <a class="service-hotspot hotspot-phone"
        href="tel:+79218510325"
        aria-label="Позвонить"></a>
 
-    <!-- Электронная почта -->
     <a class="service-hotspot hotspot-email"
        href="mailto:Pavel_Emtsov@mail.ru"
        aria-label="Написать на электронную почту"></a>
 
-    <!-- СМС -->
     <a class="service-hotspot hotspot-sms"
        href="sms:+79218510325?body=Здравствуйте!%20Прошу%20связаться%20со%20мной%20по%20юридическому%20вопросу."
        aria-label="Отправить СМС"></a>
 
-    <!-- Обсудить задачу -->
     <a class="service-hotspot hotspot-discuss"
        href="#contacts"
        aria-label="Обсудить задачу"></a>
 
   </div>
 </div>
+
 
 
 
@@ -2646,87 +2714,157 @@ filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.9));
         revNext.addEventListener("click", () => scrollReviews(1));
       }
 
-      // Карусель услуг
-      const viewport = document.getElementById("servicesViewport");
-      const track = document.querySelector(".services-track");
-      const prev = document.querySelector(".services-prev");
-      const next = document.querySelector(".services-next");
-      const counter = document.getElementById("servicesCounter");
+      
+// Карусель услуг
+const viewport = document.getElementById("servicesViewport");
+const track = document.querySelector(".services-track");
+const prev = document.querySelector(".services-prev");
+const next = document.querySelector(".services-next");
+const counter = document.getElementById("servicesCounter");
 
-      if (viewport && track && prev && next && counter) {
-        const cards = Array.from(track.querySelectorAll(".service"));
-        const total = cards.length;
-        let currentIndex = 0;
-        let visibleCount = 1;
-        let touchStartX = 0, touchStartY = 0, startOffset = 0, isDragging = false, isHorizontal = false;
+if (viewport && track && prev && next && counter) {
+  const cards = Array.from(track.querySelectorAll(".service"));
+  const total = cards.length;
+  let currentIndex = 0;
+  let visibleCount = 1;
+  let touchStartX = 0, touchStartY = 0, startOffset = 0;
+  let isDragging = false, isHorizontal = false;
 
-        const getCardStep = () => {
-          const cardWidth = cards[0].getBoundingClientRect().width;
-          const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
-          return cardWidth + gap;
-        };
+  const getCardStep = () => {
+    const cardWidth = cards[0].getBoundingClientRect().width;
+    const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    return cardWidth + gap;
+  };
 
-        const updateCarousel = () => {
-          const step = getCardStep();
-          visibleCount = Math.max(1, Math.round((viewport.clientWidth + (step - cards[0].getBoundingClientRect().width)) / step));
-          const maxIndex = Math.max(0, total - visibleCount);
-          currentIndex = Math.min(currentIndex, maxIndex);
-          track.style.transform = "translateX(-" + currentIndex * step + "px)";
-          prev.disabled = currentIndex === 0;
-          next.disabled = currentIndex === maxIndex;
-          counter.textContent = (currentIndex + 1) + "–" + Math.min(currentIndex + visibleCount, total) + " / " + total;
-        };
+  const getMaxIndex = () => Math.max(0, total - visibleCount);
 
-        prev.addEventListener("click", () => { currentIndex = Math.max(0, currentIndex - 1); updateCarousel(); });
-        next.addEventListener("click", () => { currentIndex = Math.min(Math.max(0, total - visibleCount), currentIndex + 1); updateCarousel(); });
+  const updateCarousel = () => {
+    const step = getCardStep();
 
-        viewport.style.touchAction = "pan-y";
-        viewport.addEventListener("touchstart", e => {
-          touchStartX = e.touches[0].clientX;
-          touchStartY = e.touches[0].clientY;
-          startOffset = currentIndex * getCardStep();
-          isDragging = false;
-          isHorizontal = false;
-        }, { passive: true });
+    visibleCount = Math.max(
+      1,
+      Math.round(
+        (viewport.clientWidth +
+          (step - cards[0].getBoundingClientRect().width)) / step
+      )
+    );
 
-        viewport.addEventListener("touchmove", e => {
-          const dx = e.touches[0].clientX - touchStartX;
-          const dy = e.touches[0].clientY - touchStartY;
-          if (!isHorizontal) {
-            if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-            if (Math.abs(dx) <= Math.abs(dy)) return;
-            isHorizontal = true;
-            isDragging = true;
-            track.style.transition = "none";
-          }
-          if (!isDragging) return;
-          e.preventDefault();
-          const step = getCardStep();
-          const maxOffset = Math.max(0, (total - visibleCount) * step);
-          const offset = Math.max(0, Math.min(maxOffset, startOffset - dx));
-          track.style.transform = "translateX(-" + offset + "px)";
-        }, { passive: false });
+    const maxIndex = getMaxIndex();
 
-        const finishDragging = (e, cancelled) => {
-          if (!isDragging) return;
-          if (!cancelled) {
-            const dx = e.changedTouches[0].clientX - touchStartX;
-            const maxIndex = Math.max(0, total - visibleCount);
-            if (Math.abs(dx) > 35) {
-              currentIndex = dx < 0 ? Math.min(maxIndex, currentIndex + 1) : Math.max(0, currentIndex - 1);
-            }
-          }
-          isDragging = false;
-          isHorizontal = false;
-          track.style.transition = "";
-          updateCarousel();
-        };
+    currentIndex = Math.min(currentIndex, maxIndex);
 
-        viewport.addEventListener("touchend", e => finishDragging(e, false));
-        viewport.addEventListener("touchcancel", e => finishDragging(e, true));
-        window.addEventListener("resize", updateCarousel);
-        updateCarousel();
+    track.style.transform =
+      "translateX(-" + currentIndex * step + "px)";
+
+    // Если все карточки помещаются, стрелки отключены
+    prev.disabled = maxIndex === 0;
+    next.disabled = maxIndex === 0;
+
+    counter.textContent =
+      (currentIndex + 1) + "–" +
+      Math.min(currentIndex + visibleCount, total) +
+      " / " + total;
+  };
+
+  // Предыдущая карточка — по кругу
+  prev.addEventListener("click", () => {
+    const maxIndex = getMaxIndex();
+    if (maxIndex === 0) return;
+
+    currentIndex =
+      currentIndex === 0 ? maxIndex : currentIndex - 1;
+
+    updateCarousel();
+  });
+
+  // Следующая карточка — по кругу
+  next.addEventListener("click", () => {
+    const maxIndex = getMaxIndex();
+    if (maxIndex === 0) return;
+
+    currentIndex =
+      currentIndex === maxIndex ? 0 : currentIndex + 1;
+
+    updateCarousel();
+  });
+
+  viewport.style.touchAction = "pan-y";
+
+  viewport.addEventListener("touchstart", e => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    startOffset = currentIndex * getCardStep();
+    isDragging = false;
+    isHorizontal = false;
+  }, { passive: true });
+
+  viewport.addEventListener("touchmove", e => {
+    const dx = e.touches[0].clientX - touchStartX;
+    const dy = e.touches[0].clientY - touchStartY;
+
+    if (!isHorizontal) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dx) <= Math.abs(dy)) return;
+
+      isHorizontal = true;
+      isDragging = true;
+      track.style.transition = "none";
+    }
+
+    if (!isDragging) return;
+
+    e.preventDefault();
+
+    const step = getCardStep();
+    const maxOffset = getMaxIndex() * step;
+    const offset = Math.max(
+      0,
+      Math.min(maxOffset, startOffset - dx)
+    );
+
+    track.style.transform = "translateX(-" + offset + "px)";
+  }, { passive: false });
+
+  // Завершение свайпа
+  const finishDragging = (e, cancelled) => {
+    if (!isDragging) return;
+
+    if (!cancelled) {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const maxIndex = getMaxIndex();
+
+      if (Math.abs(dx) > 35 && maxIndex > 0) {
+        if (dx < 0) {
+          // Свайп влево — следующая карточка
+          currentIndex =
+            currentIndex === maxIndex ? 0 : currentIndex + 1;
+        } else {
+          // Свайп вправо — предыдущая карточка
+          currentIndex =
+            currentIndex === 0 ? maxIndex : currentIndex - 1;
+        }
       }
+    }
+
+    isDragging = false;
+    isHorizontal = false;
+    track.style.transition = "";
+    updateCarousel();
+  };
+
+  viewport.addEventListener("touchend", e =>
+    finishDragging(e, false)
+  );
+
+  viewport.addEventListener("touchcancel", e =>
+    finishDragging(e, true)
+  );
+
+  window.addEventListener("resize", updateCarousel);
+
+  updateCarousel();
+}
+
 
 // Полноэкранный просмотр карточек услуг
 const serviceViewer = document.getElementById("serviceViewer");
@@ -2738,6 +2876,8 @@ const serviceTrack = document.querySelector(".services-track");
 let lastOpenedService = null;
 let currentViewerIndex = 0;
 let viewerTouchStartY = 0;
+let serviceViewerHistoryOpen = false;
+let scrollToContactsAfterClose = false;
 
 if (serviceViewer && serviceViewerImage &&
     serviceViewerClose && serviceTrack && serviceViewerStage) {
@@ -2748,7 +2888,7 @@ if (serviceViewer && serviceViewerImage &&
 
   // Показать выбранную карточку
   const showServiceImage = (index, direction) => {
-  if (index < 0 || index >= serviceImages.length) return;
+  index = (index + serviceImages.length) % serviceImages.length;
 
   currentViewerIndex = index;
   serviceViewerStage.dataset.card = String(index + 1);
@@ -2782,14 +2922,18 @@ if (serviceViewer && serviceViewerImage &&
     showServiceImage(index);
 
     serviceViewer.hidden = false;
-    serviceViewer.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+serviceViewer.setAttribute("aria-hidden", "false");
+document.body.style.overflow = "hidden";
 
-    serviceViewerClose.focus();
+// Добавляем запись в историю браузера
+history.pushState({ serviceViewerOpen: true }, "");
+serviceViewerHistoryOpen = true;
+
+serviceViewerClose.focus();
   });
 
   // Закрытие просмотра
-  const closeServiceViewer = () => {
+  const closeServiceViewer = (fromHistory = false) => {
     if (serviceViewer.hidden) return;
 
     serviceViewer.hidden = true;
@@ -2800,25 +2944,27 @@ if (serviceViewer && serviceViewerImage &&
     if (lastOpenedService) {
       lastOpenedService.focus?.();
     }
-  };
+
+    if (serviceViewerHistoryOpen) {
+      serviceViewerHistoryOpen = false;
+
+      if (!fromHistory) {
+        history.back();
+      }
+    }
+};
   
   // Кнопка «Обсудить задачу»
+// Кнопка «Обсудить задачу»
 const discussButton = serviceViewer.querySelector(".hotspot-discuss");
 
 if (discussButton) {
   discussButton.addEventListener("click", event => {
     event.preventDefault();
 
+    scrollToContactsAfterClose = true;
+
     closeServiceViewer();
-
-    const contactsSection = document.getElementById("contacts");
-
-    if (contactsSection) {
-      contactsSection.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-    }
   });
 }
 
@@ -2826,6 +2972,41 @@ if (discussButton) {
     "click",
     closeServiceViewer
   );
+  
+  // Стрелки полноэкранного просмотра
+const viewerPrev = document.getElementById("serviceViewerPrev");
+const viewerNext = document.getElementById("serviceViewerNext");
+
+if (viewerPrev && viewerNext) {
+  viewerPrev.addEventListener("click", () => {
+    showServiceImage(currentViewerIndex - 1, "down");
+  });
+
+  viewerNext.addEventListener("click", () => {
+    showServiceImage(currentViewerIndex + 1, "up");
+  });
+}
+  // Системная кнопка «Назад» на телефоне
+window.addEventListener("popstate", () => {
+    if (serviceViewerHistoryOpen && !serviceViewer.hidden) {
+        closeServiceViewer(true);
+    }
+
+    if (scrollToContactsAfterClose) {
+        scrollToContactsAfterClose = false;
+
+        setTimeout(() => {
+            const contactsSection = document.getElementById("contacts");
+
+            if (contactsSection) {
+                contactsSection.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+        }, 200);
+    }
+});
 
   // Вертикальное перелистывание пальцем
   serviceViewer.addEventListener("touchstart", event => {
