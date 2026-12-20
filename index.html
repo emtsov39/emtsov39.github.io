@@ -2041,7 +2041,121 @@ filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.9));
 }
 
 
-	
+/* Новый первый экран с изображением */
+.hero-image-section {
+   padding: 116px 0 0 !important;
+  margin: 0;
+  background: none !important;
+  border: none !important;
+  overflow: hidden;
+}
+
+.hero-image-section::before,
+.hero-image-section::after {
+  display: none !important;
+  content: none !important;
+}
+
+.hero-image-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1199px;
+  margin: 0 auto;
+  line-height: 0;
+}
+
+.hero-image-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: none;
+}
+
+.hero-image-button {
+  position: absolute;
+  left: 5.4%;
+  top: 46.2%;
+  width: 58.6%;
+  height: 11.1%;
+  display: block;
+  z-index: 5;
+  border-radius: 50px;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  outline: none;
+}
+
+.hero-image-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hero-image-button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .hero-image-section {
+    padding-top: 102px !important;
+  }
+}
+	/* Фотография юриста под первым экраном */
+.portrait-after-hero {
+  background: linear-gradient(180deg, #f8f5ee 0%, #eee8dc 100%);
+  padding: 45px 0 55px;
+}
+
+.portrait-after-card {
+  width: min(100%, 340px);
+  margin: 0 auto;
+  overflow: hidden;
+  text-align: center;
+  background: #fff;
+  border: 1px solid rgba(184, 141, 62, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(23, 37, 54, 0.09);
+}
+
+.portrait-after-image {
+  display: block;
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.portrait-after-caption {
+  padding: 17px 12px 19px;
+  color: var(--navy);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.portrait-after-caption span {
+  display: block;
+  margin-top: 5px;
+  color: #88744f;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+@media (max-width: 720px) {
+  .portrait-after-hero {
+    padding: 30px 0 40px;
+  }
+
+  .portrait-after-card {
+    width: min(100%, 310px);
+  }
+
+  .portrait-after-image {
+    height: 320px;
+  }
+}
   </style>
 </head>
 <body>
@@ -2122,33 +2236,38 @@ filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.9));
   </div>
 
   <main id="top">
-    <header class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="hero-geo">Калининград · Область · Россия · Мир</span>
-          <h1>
-            ЧАСТНАЯ ЮРИДИЧЕСКАЯ ПРАКТИКА.<br>
-            РЕШЕНИЕ ЮРИДИЧЕСКИХ ПРОБЛЕМ.
-            <span class="hero-subline">ЗАЩИТА ВАШИХ ЗАКОННЫХ ИНТЕРЕСОВ.</span>
-          </h1>
-          <p class="hero-lead">Работаю по гражданским, семейным, наследственным, жилищным и имущественным вопросам. Подробно разбираю ситуацию до начала действий. Провожу анализ ситуации, оценку рисков и судебных перспектив. Вникаю в обстоятельства дела и объясняю возможные варианты развития событий.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#reach-out">Бесплатная консультация <span>↗</span></a>
-            <a class="btn btn-outline" href="#services">Посмотреть услуги</a>
-          </div>
-          <p class="hero-note">Личная работа с доверителем · Конфиденциальность · Понятные условия сотрудничества</p>
-        </div>
+    <header class="hero hero-image-section">
+  <div class="hero-image-wrap">
+    <img
+      class="hero-image-art"
+      src="hero.webp"
+      alt="Юридическая помощь. Более 15 лет практики. Основные направления юридической деятельности."
+    >
 
-        <div class="hero-card">
-          <img class="portrait" src="photo.jpg" alt="Фотография юриста Емцова Павла Викторовича" onerror="this.style.display='none'">
-          <div class="portrait-caption">
-            Емцов Павел Викторович
-            <span>Юрист · Калининград</span>
-          </div>
-        </div>
+    <a
+      class="hero-image-button"
+      href="#contacts"
+      aria-label="Получить юридическую консультацию"
+      title="Получить консультацию"
+    ></a>
+  </div>
+</header>
+
+<section class="portrait-after-hero">
+  <div class="wrap">
+    <div class="portrait-after-card">
+      <img
+        src="photo.jpg"
+        alt="Юрист Емцов Павел Викторович"
+        class="portrait-after-image"
+      >
+      <div class="portrait-after-caption">
+        Емцов Павел Викторович
+        <span>Юрист · Калининград</span>
       </div>
-    </header>
-
+    </div>
+  </div>
+</section>
     <div class="facts">
       <div class="wrap facts-grid">
         <div class="fact"><strong>Более 15 лет</strong><span>Юридической практики</span></div>
