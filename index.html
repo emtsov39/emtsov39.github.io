@@ -2881,24 +2881,41 @@ filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.9));
         installButton.hidden = true;
       }
 
-      function updateButtons() {
-        const visible = window.scrollY > 250;
-        if (phoneButton) {
-          phoneButton.classList.toggle("is-visible", visible);
-          phoneButton.setAttribute("aria-hidden", String(!visible));
-          phoneButton.tabIndex = visible ? 0 : -1;
-        }
-        if (button) {
-          button.classList.toggle("is-visible", visible);
-          button.setAttribute("aria-hidden", String(!visible));
-          button.tabIndex = visible ? 0 : -1;
-        }
-        if (installButton && !isInstalled) {
-          installButton.classList.toggle("is-visible", visible);
-          installButton.setAttribute("aria-hidden", String(!visible));
-          installButton.tabIndex = visible ? 0 : -1;
-        }
-      }
+      
+function updateButtons() {
+  const visible = window.scrollY > 250;
+
+  // Определяем расстояние до самого низа страницы
+  const pageHeight = Math.max(
+    document.documentElement.scrollHeight,
+    document.body.scrollHeight
+  );
+
+  const distanceToBottom =
+    pageHeight - (window.scrollY + window.innerHeight);
+
+  // Кнопка установки скрывается у самого низа
+  const installVisible = visible && distanceToBottom > 70;
+
+  if (phoneButton) {
+    phoneButton.classList.toggle("is-visible", visible);
+    phoneButton.setAttribute("aria-hidden", String(!visible));
+    phoneButton.tabIndex = visible ? 0 : -1;
+  }
+
+  if (button) {
+    button.classList.toggle("is-visible", visible);
+    button.setAttribute("aria-hidden", String(!visible));
+    button.tabIndex = visible ? 0 : -1;
+  }
+
+  if (installButton && !isInstalled) {
+    installButton.classList.toggle("is-visible", installVisible);
+    installButton.setAttribute("aria-hidden", String(!installVisible));
+    installButton.tabIndex = installVisible ? 0 : -1;
+  }
+}
+
 
       window.addEventListener("scroll", updateButtons, { passive: true });
       if (button) {
