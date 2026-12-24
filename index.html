@@ -2918,6 +2918,12 @@ function updateButtons() {
 
 
       window.addEventListener("scroll", updateButtons, { passive: true });
+window.addEventListener("scrollend", updateButtons);
+window.addEventListener("resize", updateButtons);
+
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", updateButtons);
+}
       if (button) {
         button.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
       }
