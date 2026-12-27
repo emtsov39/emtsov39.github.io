@@ -88,8 +88,8 @@
       inset: 0 0 auto;
       z-index: 30;
       background: linear-gradient(180deg, #0d1b2c 0%, #13253b 100%);
-      border-bottom: 1px solid rgba(212, 168, 83, 0.35);
-      box-shadow: 0 4px 20px rgba(10, 20, 34, 0.18);
+      border-bottom: none);
+      box-shadow: none;
     }
 
     .nav {
@@ -228,55 +228,55 @@
       display: none;
     }
 
-    /* Бегущая строка */
-    .running-line {
-      width: 100%;
-      overflow: hidden;
-      padding: 8px 0;
-      background: rgba(9, 18, 30, 0.55);
-      border-top: 1px solid rgba(212, 168, 83, 0.22);
-      cursor: pointer;
-    }
+   /* Бегущая строка */
+.running-line {
+  width: 100%;
+  overflow: hidden;
+  padding: 5px 0;
+  background: #fbebd4;
+  border-top: 2px solid #C99C47;
+  border-bottom: 2px solid #C99C47;
+  cursor: pointer;
+}
 
-    .running-line-track {
-      display: flex;
-      width: max-content;
-      animation: runningLineMove 65s linear infinite;
-    }
+.running-line-track {
+  display: flex;
+  width: max-content;
+  animation: runningLineMove 65s linear infinite;
+}
 
-    .running-line.is-paused .running-line-track {
-      animation-play-state: paused;
-    }
+.running-line.is-paused .running-line-track {
+  animation-play-state: paused;
+}
 
-    .running-line-content {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-      padding-right: 60px;
-      white-space: nowrap;
-    }
+.running-line-content {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding-right: 60px;
+  white-space: nowrap;
+}
 
-    .running-line-content span {
-      display: inline-flex;
-      align-items: center;
-      color: #f3f6f9;
-      font-size: 12.5px;
-      font-weight: 400;
-    }
+.running-line-content span {
+  display: inline-flex;
+  align-items: center;
+  color: #111111;
+  font-size: 12.5px;
+  font-weight: 400;
+}
 
-    .running-line-content span:not(:last-child)::after {
-      content: "§";
-      color: var(--gold-bright);
-      font-size: 16px;
-      font-weight: 600;
-      margin: 0 26px;
-    }
+.running-line-content span:not(:last-child)::after {
+  content: "§";
+  color: var(--gold-bright);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 26px;
+}
 
-    @keyframes runningLineMove {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
+@keyframes runningLineMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
     /* Первый экран — СВЕТЛЫЙ ВАРИАНТ КАК НА МАКЕТЕ */
     .hero {
       position: relative;
@@ -2440,7 +2440,7 @@ filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.9));
 
 /* Новый первый экран с изображением */
 .hero-image-section {
-   padding: 116px 0 0 !important;
+   padding: 110px 0 0 !important;
   margin: 0;
   background: none !important;
   border: none !important;
@@ -2495,7 +2495,7 @@ filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.9));
 
 @media (max-width: 720px) {
   .hero-image-section {
-    padding-top: 102px !important;
+    padding-top: 96px !important;
   }
 }
 	/* Фотография юриста под первым экраном */
@@ -2557,7 +2557,6 @@ filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.9));
     padding-top: 10px;
   }
 }
-
   </style>
 </head>
 <body>
